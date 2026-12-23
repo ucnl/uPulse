@@ -258,18 +258,19 @@ class UWDeviceManager extends EventTarget {
 			}
 		}
 		
-		if (Number.isFinite(response.dataValue)) {
-			if (response.dataId === UWProtocol.DataID.DID_DPT) {
-				device.depthM = response.dataValue;
-			} else if (response.dataId === UWProtocol.DataID.DID_TMP) {
-				device.temperatureC = response.dataValue;
-			} else if (response.dataId === UWProtocol.DataID.DID_BAT) {
-				device.voltageV = response.dataValue;
-			} else if (response.dataId == UWProtocol.DataID.DID_CU1) {
-				if (Number.isFinite(response.dataValue))  device.skinTemperatureC = response.dataValue;
-				if (Number.isFinite(response.dataValue1)) device.spo2 = response.dataValue1;
-				if (Number.isFinite(response.dataValue2)) device.pulse = response.dataValue2;
-			}
+		
+		console.log('[PR] dataId=', response.dataId, 'v=', response.dataValue, 'v1=', response.dataValue1, 'v2=', response.dataValue2);
+		
+		if (response.dataId === UWProtocol.DataID.DID_DPT) {
+			if (Number.isFinite(response.dataValue)) device.depthM = response.dataValue;
+		} else if (response.dataId === UWProtocol.DataID.DID_TMP) {
+			if (Number.isFinite(response.dataValue)) device.temperatureC = response.dataValue;
+		} else if (response.dataId === UWProtocol.DataID.DID_BAT) {
+			if (Number.isFinite(response.dataValue)) device.voltageV = response.dataValue;
+		} else if (response.dataId === UWProtocol.DataID.DID_CU1) {
+			if (Number.isFinite(response.dataValue))  device.skinTemperatureC = response.dataValue;
+			if (Number.isFinite(response.dataValue1)) device.spo2 = response.dataValue1;
+			if (Number.isFinite(response.dataValue2)) device.pulse = response.dataValue2;
 		}
         
         // Обновляем статус

@@ -30,7 +30,7 @@ const UWApp = (() => {
 
     port.addEventListener('stateChanged', updateButtons);
     port.addEventListener('deviceInfo', (e) => onDeviceInfo(e.detail));
-    port.addEventListener('ptITG3VResponse', onITGResponse);
+    port.addEventListener('ptITG3VResponse', (e) => onITGResponse(e.detail));
 	port.addEventListener('packetResponse', (e) => onITGResponse(e.detail));
     port.addEventListener('packetRequestTimeout', onITGTimeout);
 	port.addEventListener('ambData', (e) => onAmbData(e.detail));
@@ -248,9 +248,10 @@ const UWApp = (() => {
         const dz = (Number.isFinite(dev.depthM) ? dev.depthM : 0) - getLocalDepth();
         const s2 = dev.slantRangeM * dev.slantRangeM - dz * dz;
         dev.horizontalRangeM = s2 > 0 ? Math.sqrt(s2) : 0;
-    }
-}
+	  }
+	}
 
+    renderDivers();
     advance();
   }
 
