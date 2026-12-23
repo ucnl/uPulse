@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1a1a2e">
+<title>uWave Divers</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<div id="app">
+
+  <div id="top-bar">
+    <div id="conn-indicator" title="Статус"></div>
+    <span id="device-label">uWave</span>
+    <span id="status-text">Не подключено</span>
+	<span id="local-data" style="font-size:11px; color:var(--text-secondary);">
+	  🌡 <span id="local-temp">--</span>°C 🌊 <span id="local-depth">--</span>м
+	</span>
+    <button id="btn-theme" class="top-btn" title="Тема">🎨</button>
+    <button id="btn-lang" class="top-btn" title="Язык">🌐</button>
+    <button id="btn-connect" class="top-btn btn-connect">🔌 uWave</button>
+    <button id="btn-settings" class="top-btn btn-settings">⚙</button>
+  </div>
+
+  <div id="divers-bar"></div>
+
+  <div id="settings-overlay" style="display:none;">
+    <div id="settings-modal">
+      <div id="settings-header">
+        <h3 data-i18n="settings">⚙ Настройки</h3>
+        <button onclick="UWApp.closeSettings()">✕</button>
+      </div>
+      <div id="settings-body">
+        <div class="settings-section">
+          <h4 data-i18n="divers">Водолазы</h4>
+          <div class="settings-row">
+            <label data-i18n="addresses">Адреса:</label>
+            <input type="text" id="cfg-addresses" placeholder="1,2,5,10">
+          </div>
+        </div>
+        <div class="settings-section">
+          <h4 data-i18n="localmodem">Локальный модем</h4>
+          <div class="settings-row">
+            <label data-i18n="txch">TX канал:</label>
+            <input type="number" id="cfg-tx" value="0" min="0">
+          </div>
+          <div class="settings-row">
+            <label data-i18n="rxch">RX канал:</label>
+            <input type="number" id="cfg-rx" value="0" min="0">
+          </div>
+          <div class="settings-row">
+            <label data-i18n="salinity">Солёность:</label>
+            <input type="number" id="cfg-salinity" value="0" min="0" max="40" step="0.1">
+          </div>
+          <div class="settings-row">
+            <label data-i18n="gravity">g (м/с²):</label>
+            <input type="number" id="cfg-gravity" value="9.8" min="9.7" max="9.9" step="0.001">
+          </div>
+        </div>
+        <div class="settings-section">
+          <h4 data-i18n="polling">Опрос</h4>
+          <div class="settings-row">
+            <label data-i18n="dpt_every">Глубина каждые:</label>
+            <input type="number" id="cfg-dpt-every" value="3" min="1" max="20">
+            <span data-i18n="cycles">циклов</span>
+          </div>
+          <div class="settings-row">
+            <label data-i18n="bat_every">Напряжение каждые:</label>
+            <input type="number" id="cfg-bat-every" value="10" min="1" max="50">
+            <span data-i18n="cycles">циклов</span>
+          </div>
+        </div>
+      </div>
+      <div id="settings-footer">
+        <button class="btn-apply" onclick="UWApp.applySettings()">✓ <span data-i18n="apply">Применить</span></button>
+        <button class="btn-close" onclick="UWApp.closeSettings()"><span data-i18n="close">Закрыть</span></button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="webview-stub.js"></script>
+<script src="serial-manager.js"></script>
+<script src="sound-speed.js"></script>
+<script src="uw-protocol.js"></script>
+<script src="uw-port.js"></script>
+<script src="uw-device-manager.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
