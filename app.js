@@ -241,15 +241,21 @@ const UWApp = (() => {
         azimuthDeg: r.azimuthDeg
     });
 	
-    if (dev && Number.isFinite(r.propTimeS) && r.propTimeS >= 0) {
-    const c = SoundSpeed.calc(getLocalTemp(), getSalinity(), 0);
-    if (Number.isFinite(c)) {
-        dev.slantRangeM = r.propTimeS * c;
-        const dz = (Number.isFinite(dev.depthM) ? dev.depthM : 0) - getLocalDepth();
-        const s2 = dev.slantRangeM * dev.slantRangeM - dz * dz;
-        dev.horizontalRangeM = s2 > 0 ? Math.sqrt(s2) : 0;
-	  }
-	}
+    if (dev) {
+		let slant = NaN;
+		let horiz = NaN;
+		if (Number.isFinite(r.propTimeS) && r.propTimeS >= 0) {
+			const c = SoundSpeed.calc(getLocalTemp(), getSalinity(), 0);
+			if (Number.isFinite(c)) {
+				slant = r.propTimeS * c;
+				const dz = (Number.isFinite(dev.depthM) ? dev.depthM : 0) - getLocalDepth();
+				const s2 = slant * slant - dz * dz;
+				horiz = s2 > 0 ? Math.sqrt(s2) : 0;
+			}
+		}
+		dev.slantRangeM = slant;
+		dev.horizontalRangeM = horiz;
+    }
 
     renderDivers();
     advance();
